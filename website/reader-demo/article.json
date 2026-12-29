@@ -1,0 +1,242 @@
+{
+  "zh-CN": [
+    "叶片观察手册",
+    "叶尖",
+    "顺着叶片两侧往上看，轮廓在顶端收成一个细长的尖。",
+    "叶缘",
+    "沿着叶片最宽的地方看，边缘有一排朝向叶尖的细齿。",
+    "叶脉",
+    "从叶柄往上看，中央的主脉向两侧分出一条条较细的侧脉。",
+    "切换语言时会保留当前观察位置。"
+  ],
+  "zh-TW": [
+    "葉片觀察手冊",
+    "葉尖",
+    "沿著葉片兩側往上看，輪廓在頂端收成一個細長的尖。",
+    "葉緣",
+    "看看葉片最寬的地方，邊緣有一排朝向葉尖的細齒。",
+    "葉脈",
+    "從葉柄往上看，中央的主脈向兩側分出一條條較細的側脈。",
+    "切換語言時會保留目前的觀察位置。"
+  ],
+  "en": [
+    "A field guide to leaves",
+    "Leaf tip",
+    "Trace the two sides of the leaf upward. They meet in a long, narrow point.",
+    "Leaf margin",
+    "Look along the widest part of the leaf. A row of fine teeth points toward the tip.",
+    "Leaf veins",
+    "Follow the main vein up from the stalk. Smaller veins branch out on both sides.",
+    "Switch languages and keep your place."
+  ],
+  "ja": [
+    "葉の観察手帳",
+    "葉の先",
+    "葉の両側を上にたどると、先端で細く長い一点に集まります。",
+    "葉の縁",
+    "葉の一番幅が広い部分を見てください。先端を向いた小さなギザギザが並んでいます。",
+    "葉脈",
+    "葉柄から中央の太い葉脈をたどると、左右に細い葉脈が枝分かれしています。",
+    "言語を切り替えても同じ場所を観察できます。"
+  ],
+  "ko": [
+    "잎 관찰 수첩",
+    "잎끝",
+    "잎의 양쪽 가장자리를 따라 올라가 보세요. 두 선이 길고 뾰족한 끝에서 만납니다.",
+    "잎 가장자리",
+    "잎이 가장 넓은 부분을 보세요. 작은 톱니가 잎끝을 향해 나란히 있습니다.",
+    "잎맥",
+    "잎자루에서 가운데 굵은 잎맥을 따라 올라가면 양쪽으로 가느다란 잎맥이 갈라집니다.",
+    "언어를 바꿔도 같은 부분을 계속 볼 수 있습니다."
+  ],
+  "tr": [
+    "Yaprak gözlem defteri",
+    "Yaprak ucu",
+    "Yaprağın iki kenarını yukarı doğru izleyin. Uzun ve ince bir uçta birleşirler.",
+    "Yaprak kenarı",
+    "Yaprağın en geniş yerine bakın. Kenardaki küçük dişler yaprağın ucuna doğru uzanır.",
+    "Yaprak damarları",
+    "Yaprak sapından başlayarak ana damarı izleyin. Daha ince damarlar iki yana ayrılır.",
+    "Dili değiştirdiğinizde aynı bölüm açık kalır."
+  ],
+  "ru": [
+    "Наблюдаем за листьями",
+    "Верхушка",
+    "Проследите за краями листа снизу вверх. Они сходятся в длинное узкое остриё.",
+    "Край листа",
+    "Рассмотрите самую широкую часть листа. Мелкие зубцы по краю направлены к верхушке.",
+    "Жилки",
+    "От черешка проследите за главной жилкой. По обе стороны от неё отходят более тонкие жилки.",
+    "При смене языка вы останетесь в том же разделе."
+  ],
+  "vi": [
+    "Sổ tay quan sát lá",
+    "Chóp lá",
+    "Nhìn dọc theo hai mép lá từ dưới lên. Hai mép gặp nhau ở một chóp dài và nhọn.",
+    "Mép lá",
+    "Quan sát phần rộng nhất của lá. Dọc theo mép có một hàng răng nhỏ hướng về chóp lá.",
+    "Gân lá",
+    "Lần theo gân chính từ cuống lá lên trên. Các gân nhỏ hơn tỏa ra hai bên.",
+    "Khi đổi ngôn ngữ, bạn vẫn ở mục đang xem."
+  ],
+  "th": [
+    "คู่มือสังเกตใบไม้",
+    "ปลายใบ",
+    "มองตามขอบใบทั้งสองด้านขึ้นไป ขอบทั้งสองมาบรรจบกันเป็นปลายเรียวแหลม",
+    "ขอบใบ",
+    "ดูส่วนที่กว้างที่สุดของใบ จะเห็นฟันเลื่อยเล็ก ๆ เรียงกันตามขอบและชี้ไปทางปลายใบ",
+    "เส้นใบ",
+    "มองตามเส้นกลางใบจากก้านใบขึ้นไป เส้นแขนงที่เล็กกว่าแยกออกทั้งสองข้าง",
+    "เมื่อเปลี่ยนภาษา หน้าจะยังแสดงส่วนเดิม"
+  ],
+  "de": [
+    "Blätter im Blick",
+    "Blattspitze",
+    "Folge beiden Blatträndern nach oben. Sie laufen zu einer langen, schmalen Spitze zusammen.",
+    "Blattrand",
+    "Betrachte die breiteste Stelle des Blatts. Am Rand zeigen kleine Zähne zur Blattspitze.",
+    "Blattadern",
+    "Folge der Mittelader vom Stiel aus nach oben. Zu beiden Seiten zweigen feinere Adern ab.",
+    "Beim Sprachwechsel bleibt derselbe Abschnitt geöffnet."
+  ],
+  "es": [
+    "Guía para observar hojas",
+    "Ápice",
+    "Sigue los dos bordes de la hoja hacia arriba. Se unen en una punta larga y estrecha.",
+    "Borde",
+    "Observa la parte más ancha de la hoja. En el borde hay una fila de pequeños dientes orientados hacia la punta.",
+    "Nervaduras",
+    "Sigue el nervio central desde el pecíolo. De él salen nervios más finos a ambos lados.",
+    "Al cambiar de idioma, seguirás en la misma sección."
+  ],
+  "fr": [
+    "Carnet d’observation des feuilles",
+    "Pointe",
+    "Remontez le long des deux bords de la feuille. Ils se rejoignent en une pointe longue et fine.",
+    "Bord",
+    "Observez la partie la plus large de la feuille. De petites dents s’alignent sur le bord et se dirigent vers la pointe.",
+    "Nervures",
+    "Suivez la nervure centrale à partir du pétiole. Des nervures plus fines se ramifient de chaque côté.",
+    "Changez de langue sans perdre le fil de votre lecture."
+  ],
+  "uk": [
+    "Спостерігаємо за листям",
+    "Верхівка",
+    "Простежте за обома краями листка знизу вгору. Вони сходяться у довге вузьке вістря.",
+    "Край листка",
+    "Розгляньте найширшу частину листка. Дрібні зубці на краю спрямовані до верхівки.",
+    "Жилки",
+    "Простежте за головною жилкою від черешка вгору. Від неї в обидва боки відходять тонші жилки.",
+    "Коли ви зміните мову, відкритим залишиться той самий розділ."
+  ],
+  "pl": [
+    "Notatnik obserwacji liści",
+    "Wierzchołek",
+    "Poprowadź wzrok wzdłuż obu brzegów liścia. Łączą się w długi, wąski szpic.",
+    "Brzeg liścia",
+    "Przyjrzyj się najszerszej części liścia. Wzdłuż brzegu widać drobne ząbki skierowane ku wierzchołkowi.",
+    "Nerwy liścia",
+    "Prześledź nerw główny od ogonka ku górze. Po obu stronach odchodzą od niego cieńsze nerwy.",
+    "Po zmianie języka pozostaniesz w tej samej sekcji."
+  ],
+  "pt-BR": [
+    "Guia de observação das folhas",
+    "Ápice",
+    "Siga as duas margens da folha de baixo para cima. Elas se encontram em uma ponta longa e fina.",
+    "Margem",
+    "Observe a parte mais larga da folha. Uma fileira de pequenos dentes aponta para a ponta da folha.",
+    "Nervuras",
+    "Siga a nervura central a partir do pecíolo. Nervuras mais finas se ramificam para os dois lados.",
+    "Ao mudar o idioma, você continua na mesma seção."
+  ],
+  "ar": [
+    "دليل مراقبة الأوراق",
+    "قمة الورقة",
+    "تتبّع حافتي الورقة إلى الأعلى. تلتقي الحافتان في طرف طويل ومدبّب.",
+    "حافة الورقة",
+    "انظر إلى أعرض جزء من الورقة. تصطف على الحافة أسنان صغيرة تتجه نحو القمة.",
+    "عروق الورقة",
+    "تتبّع العرق الأوسط من عنق الورقة إلى الأعلى. تتفرّع منه عروق أدق على الجانبين.",
+    "عند تغيير اللغة ستبقى في القسم نفسه."
+  ],
+  "fa": [
+    "راهنمای مشاهدهٔ برگ‌ها",
+    "نوک برگ",
+    "دو لبهٔ برگ را به سمت بالا دنبال کنید. لبه‌ها در نوکی باریک و کشیده به هم می‌رسند.",
+    "لبهٔ برگ",
+    "به پهن‌ترین قسمت برگ نگاه کنید. دندانه‌های ریز لبه به سمت نوک برگ هستند.",
+    "رگبرگ‌ها",
+    "رگبرگ اصلی را از دمبرگ به سمت بالا دنبال کنید. رگبرگ‌های باریک‌تری از دو طرف آن منشعب می‌شوند.",
+    "با تغییر زبان در همین بخش می‌مانید."
+  ],
+  "id": [
+    "Panduan mengamati daun",
+    "Ujung daun",
+    "Ikuti kedua tepi daun ke arah atas. Keduanya bertemu di ujung yang panjang dan runcing.",
+    "Tepi daun",
+    "Amati bagian daun yang paling lebar. Deretan gerigi halus di tepi daun mengarah ke ujung.",
+    "Tulang daun",
+    "Ikuti tulang utama dari tangkai ke atas. Tulang-tulang yang lebih halus bercabang ke kedua sisi.",
+    "Anda tetap di bagian yang sama saat berganti bahasa."
+  ],
+  "it": [
+    "Guida all’osservazione delle foglie",
+    "Apice",
+    "Segui i due margini della foglia verso l’alto. Si uniscono in una punta lunga e sottile.",
+    "Margine",
+    "Osserva la parte più larga della foglia. Una fila di piccoli denti è rivolta verso l’apice.",
+    "Nervature",
+    "Segui la nervatura centrale a partire dal picciolo. Da entrambi i lati si diramano nervature più sottili.",
+    "Quando cambi lingua rimani nella stessa sezione."
+  ],
+  "el": [
+    "Οδηγός παρατήρησης φύλλων",
+    "Κορυφή",
+    "Ακολούθησε τις δύο άκρες του φύλλου προς τα πάνω. Συναντιούνται σε μια μακριά, λεπτή μύτη.",
+    "Περιθώριο",
+    "Κοίταξε το πιο πλατύ τμήμα του φύλλου. Στην άκρη διακρίνονται μικρά δόντια που δείχνουν προς την κορυφή.",
+    "Νεύρα",
+    "Ακολούθησε το κεντρικό νεύρο από τον μίσχο προς τα πάνω. Λεπτότερα νεύρα διακλαδίζονται και στις δύο πλευρές.",
+    "Όταν αλλάζεις γλώσσα, μένεις στην ίδια ενότητα."
+  ],
+  "ml": [
+    "ഇലകളെ നിരീക്ഷിക്കാം",
+    "ഇലയുടെ അഗ്രം",
+    "ഇലയുടെ രണ്ട് അരികുകളിലൂടെയും മുകളിലേക്ക് നോക്കൂ. അവ നീണ്ടു കൂർത്ത അഗ്രത്തിൽ ചേരുന്നു.",
+    "ഇലയുടെ അരിക്",
+    "ഇലയുടെ ഏറ്റവും വീതിയുള്ള ഭാഗം നോക്കൂ. അരികിലെ ചെറിയ പല്ലുകൾ അഗ്രത്തിലേക്ക് ചൂണ്ടുന്നു.",
+    "ഇലയിലെ ഞരമ്പുകൾ",
+    "ഇലഞെട്ടിൽ നിന്ന് നടുഞരമ്പിലൂടെ മുകളിലേക്ക് നോക്കൂ. ഇരുവശത്തേക്കും നേരിയ ഞരമ്പുകൾ പിരിയുന്നത് കാണാം.",
+    "ഭാഷ മാറ്റിയാലും ഇതേ ഭാഗം തുറന്നിരിക്കും."
+  ],
+  "ur-Latn": [
+    "Patton ka mushahida",
+    "Patte ki nok",
+    "Patte ke donon kinaron ko neeche se oopar tak dekhein. Donon ek lambi aur patli nok par milte hain.",
+    "Patte ka kinara",
+    "Patte ka sab se chaura hissa dekhein. Kinare par chhote chhote daant patte ki nok ki taraf hain.",
+    "Patte ki ragein",
+    "Danthal se darmiyani rag ko oopar tak dekhein. Is se donon taraf patli ragein nikalti hain.",
+    "Zabaan badalne par yahi hissa khula rahega."
+  ],
+  "ro": [
+    "Ghid de observare a frunzelor",
+    "Vârful frunzei",
+    "Urmărește cele două margini ale frunzei în sus. Se întâlnesc într-un vârf lung și îngust.",
+    "Marginea",
+    "Privește partea cea mai lată a frunzei. Pe margine se vede un șir de dințișori îndreptați spre vârf.",
+    "Nervurile",
+    "Urmărește nervura principală pornind de la pețiol. Din ea se desprind nervuri mai subțiri pe ambele părți.",
+    "Când schimbi limba, rămâi în aceeași secțiune."
+  ],
+  "bg": [
+    "Пътеводител за листата",
+    "Връх на листа",
+    "Проследете двата края на листа нагоре. Те се събират в дълъг и тесен връх.",
+    "Ръб на листа",
+    "Погледнете най-широката част на листа. По ръба се виждат малки зъбчета, насочени към върха.",
+    "Жилки",
+    "Проследете главната жилка от дръжката нагоре. От нея в двете посоки се разклоняват по-тънки жилки.",
+    "При смяна на езика оставате в същия раздел."
+  ]
+}

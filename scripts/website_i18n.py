@@ -1,6 +1,7 @@
 """Extract gettext catalogs and render language editions of authored static HTML."""
 
 from collections import Counter
+from hashlib import sha256
 from html import escape, unescape
 from html.parser import HTMLParser
 import json
@@ -457,6 +458,44 @@ def apply_edits(source, edits):
     return source
 
 
+def reading_targets(source):
+    """Give a passage one shared address before translation or fallback rendering."""
+    doc = Document(source)
+    claimed = {node.attrs["id"] for node in doc.nodes if "id" in node.attrs}
+    edits = []
+    seen = Counter()
+    for node in doc.nodes:
+        if node.tag not in {"h1", "h2", "h3", "h4", "p", "li", "summary", "dt", "dd", "figcaption"}:
+            continue
+        if skipped(node):
+            continue
+        parent = node
+        while parent and parent.tag != "main":
+            if (parent.tag in {"nav", "template", "footer"} or "hidden" in parent.attrs
+                    or parent.attrs.get("aria-hidden") == "true" or "sr-only" in parent.attrs.get("class", "").split()):
+                break
+            parent = parent.parent
+        if not parent or parent.tag != "main":
+            continue
+        # Reordering unrelated paragraphs keeps existing links valid. Never
+        # put selected prose or a reader's scroll offset in a language link.
+        attrs = " data-passage"
+        if "id" not in node.attrs:
+            phrase = " ".join(source[node.open_end:node.end_start].split())
+            if not phrase:
+                continue
+            address = "read-" + sha256(phrase.encode()).hexdigest()[:12]
+            while True:
+                seen[address] += 1
+                fragment = address if seen[address] == 1 else f"{address}-{seen[address]}"
+                if fragment not in claimed:
+                    break
+            claimed.add(fragment)
+            attrs += f' id="{fragment}"'
+        edits.append((node.open_end - 1, node.open_end - 1, attrs))
+    return apply_edits(source, edits)
+
+
 def render_prose(source, relative, messages):
     """Translate complete units and restore validated original inline markup."""
     edits = []
@@ -515,14 +554,13 @@ def runtime_script(runtime):
     return f'<script id="website-messages" type="application/json">{payload}</script>'
 
 
-def render_page(root, source_path, language, messages, available, figures, page_languages):
+def render_page(root, source_path, language, messages, available, figures, page_languages, source):
     """Create one complete translation, preserving routes, code, IDs and reference data."""
     from website import SITE_ORIGIN, PageMetadata, page_url
     site = root / "website/public"
     relative = source_path.relative_to(site).as_posix()
     code = language["code"]
     output_path = site / localized_path(relative, code)
-    source = source_path.read_text(encoding="utf-8")
     source = render_prose(source, relative, messages)
     metadata = PageMetadata()
     # Translate attributes separately; units inside inline markup keep their source tags.
@@ -593,14 +631,13 @@ def required_messages(root, path, template):
     return required
 
 
-def render_fallback(root, path, language, page_languages, messages):
+def render_fallback(root, path, language, page_languages, messages, source):
     """Expose a clear English fallback instead of a stale or partially translated article."""
     from website import page_url
     site = root / "website/public"
     relative = path.relative_to(site).as_posix()
     code = language["code"]
     output_path = site / localized_path(relative, code)
-    source = path.read_text(encoding="utf-8")
     edits = []
     canonical = page_url(site, output_path)
     for node in Document(source).nodes:
@@ -644,6 +681,7 @@ def build_translations(root, destination, finalize=None):
     catalogs = {language["code"]: checked_catalog(root, language, template)[0] for language in inventory[1:]}
     required = {path.relative_to(site).as_posix(): required_messages(root, path, template) for path in pages}
     page_languages = {relative: {"en"} | {code for code, messages in catalogs.items() if keys <= messages.keys()} for relative, keys in required.items()}
+    sources = {path: reading_targets(path.read_text(encoding="utf-8")) for path in pages}
     # Finish rendering before replacing the previous preview/publish artifact.
     with TemporaryDirectory(prefix=".i18n-", dir=root / "website") as directory:
         staging = Path(directory) / "site"
@@ -651,7 +689,7 @@ def build_translations(root, destination, finalize=None):
         for path in pages:
             relative = path.relative_to(site).as_posix()
             output = staging / relative
-            output.write_text(replace_language_markup(path.read_text(encoding="utf-8"), root, relative, "en", page_languages[relative]), encoding="utf-8")
+            output.write_text(replace_language_markup(sources[path], root, relative, "en", page_languages[relative]), encoding="utf-8")
         for language in inventory[1:]:
             messages = catalogs[language["code"]]
             available = {relative for relative, codes in page_languages.items() if language["code"] in codes}
@@ -674,7 +712,10 @@ def build_translations(root, destination, finalize=None):
                 relative = path.relative_to(site).as_posix()
                 output = staging / localized_path(relative, language["code"])
                 output.parent.mkdir(parents=True, exist_ok=True)
-                rendered = render_page(root, path, language, messages, available, figures, page_languages[relative]) if relative in available else render_fallback(root, path, language, page_languages[relative], messages)
+                if relative in available:
+                    rendered = render_page(root, path, language, messages, available, figures, page_languages[relative], sources[path])
+                else:
+                    rendered = render_fallback(root, path, language, page_languages[relative], messages, sources[path])
                 output.write_text(rendered, encoding="utf-8")
             fallback_count = len(pages) - len(available)
             if fallback_count:

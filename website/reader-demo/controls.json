@@ -1,0 +1,152 @@
+{
+  "zh-CN": ["对照阅读", "对照语言", "交换语言", "打印手册", "观察记录"],
+  "zh-TW": ["對照閱讀", "對照語言", "交換語言", "列印手冊", "觀察紀錄"],
+  "en": [
+    "Compare",
+    "Second language",
+    "Swap languages",
+    "Print guide",
+    "Field notes"
+  ],
+  "ja": [
+    "対訳を表示",
+    "対訳の言語",
+    "言語を入れ替える",
+    "図鑑を印刷",
+    "観察記録"
+  ],
+  "ko": [
+    "두 언어로 읽기",
+    "두 번째 언어",
+    "언어 바꾸기",
+    "안내서 인쇄",
+    "관찰 기록"
+  ],
+  "tr": [
+    "Karşılaştır",
+    "İkinci dil",
+    "Dilleri değiştir",
+    "Kılavuzu yazdır",
+    "Gözlem notları"
+  ],
+  "ru": [
+    "Сравнить",
+    "Второй язык",
+    "Поменять языки местами",
+    "Печать",
+    "Полевые заметки"
+  ],
+  "vi": [
+    "Đọc song ngữ",
+    "Ngôn ngữ thứ hai",
+    "Đổi chỗ hai ngôn ngữ",
+    "In cẩm nang",
+    "Ghi chép thực địa"
+  ],
+  "th": ["อ่านสองภาษา", "ภาษาที่สอง", "สลับภาษา", "พิมพ์คู่มือ", "บันทึกภาคสนาม"],
+  "de": [
+    "Vergleichen",
+    "Zweite Sprache",
+    "Sprachen tauschen",
+    "Drucken",
+    "Beobachtungen"
+  ],
+  "es": [
+    "Comparar",
+    "Segundo idioma",
+    "Intercambiar idiomas",
+    "Imprimir guía",
+    "Notas de campo"
+  ],
+  "fr": [
+    "Comparer",
+    "Deuxième langue",
+    "Inverser les langues",
+    "Imprimer le guide",
+    "Notes de terrain"
+  ],
+  "uk": [
+    "Порівняти",
+    "Друга мова",
+    "Поміняти мови місцями",
+    "Друк",
+    "Польові нотатки"
+  ],
+  "pl": [
+    "Porównaj",
+    "Drugi język",
+    "Zamień języki miejscami",
+    "Drukuj",
+    "Notatki terenowe"
+  ],
+  "pt-BR": [
+    "Comparar",
+    "Segundo idioma",
+    "Inverter idiomas",
+    "Imprimir guia",
+    "Anotações de campo"
+  ],
+  "ar": [
+    "قراءة بلغتين",
+    "اللغة الثانية",
+    "تبديل اللغتين",
+    "طباعة الدليل",
+    "ملاحظات ميدانية"
+  ],
+  "fa": [
+    "خواندن به دو زبان",
+    "زبان دوم",
+    "جابه‌جایی زبان‌ها",
+    "چاپ راهنما",
+    "یادداشت‌های میدانی"
+  ],
+  "id": [
+    "Bandingkan",
+    "Bahasa kedua",
+    "Tukar bahasa",
+    "Cetak panduan",
+    "Catatan lapangan"
+  ],
+  "it": [
+    "Confronta",
+    "Seconda lingua",
+    "Scambia lingue",
+    "Stampa guida",
+    "Note sul campo"
+  ],
+  "el": [
+    "Σύγκριση",
+    "Δεύτερη γλώσσα",
+    "Αντιστροφή γλωσσών",
+    "Εκτύπωση",
+    "Σημειώσεις πεδίου"
+  ],
+  "ml": [
+    "താരതമ്യം ചെയ്യുക",
+    "രണ്ടാമത്തെ ഭാഷ",
+    "ഭാഷകൾ പരസ്പരം മാറ്റുക",
+    "കൈപ്പുസ്തകം അച്ചടിക്കുക",
+    "നിരീക്ഷണ കുറിപ്പുകൾ"
+  ],
+  "ur-Latn": [
+    "Do zabanon mein parhein",
+    "Doosri zaban",
+    "Zabanein aapas mein badlein",
+    "Guide print karein",
+    "Mushahiday ke notes"
+  ],
+  "ro": [
+    "Compară",
+    "A doua limbă",
+    "Inversează limbile",
+    "Tipărește ghidul",
+    "Note de teren"
+  ],
+  "bg": [
+    "Сравнение",
+    "Втори език",
+    "Размяна на езиците",
+    "Печат",
+    "Полеви бележки"
+  ]
+}

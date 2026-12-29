@@ -21,6 +21,21 @@ the search, then closes the menu. Links keep the current section, even when
 you open them in a new tab. The menu stays in the selected language when
 the article itself is available only in English.
 
+On a long page, open the globe next to **Top**. The outline marks the passage
+you will open in another language. Select a sentence first to choose a specific
+paragraph. The links use the same passage address in every edition, even inside
+a collapsed answer. Middle-click a language to compare two editions in separate
+tabs. Escape closes the menu and returns to the globe.
+
+The build adds passage IDs to the English reading copy before translating it.
+Authored IDs stay in place. Other IDs use the English source of one passage
+and a suffix for duplicates. Moving an unrelated paragraph leaves the address
+intact. A link carries the ID and keeps the selected text on the page.
+
+The [offline field guide](reader-demo/README.md) uses the same picker to
+compare two languages next to one drawing. Switch from the leaf tip to its
+margin, swap languages, and print both descriptions on one field sheet.
+
 Korean editions load the variable Noto Sans KR webfont through Google Fonts
 (`fonts.googleapis.com` and `fonts.gstatic.com`) so the preferred Korean font
 does not depend on fonts installed on the reader's PC. Other editions keep
@@ -100,6 +115,9 @@ from the repository root with Playwright Chromium installed. You can also set
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a local browser. The tests read the
 generated FAQ pages directly and cover both site prefixes, keyboard navigation,
 right-to-left layout, English fallback pages and browsing without JavaScript.
+The passage tests open the second menu after scrolling, switch languages in
+an expanded FAQ, check that the translated answer is visible, and exercise
+keyboard focus when the reader goes back to the top.
 
 ## Contribute a page or correction
 

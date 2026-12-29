@@ -33,24 +33,105 @@ function languageIndex(links, language) {
   });
 }
 
-export function initializeLanguagePicker(label, noMatches) {
-  const picker = document.querySelector(".language-picker");
+// Capture a reading position only on request. A visible selection wins,
+// otherwise use the line at one quarter of the viewport, capped at 180px.
+// Each edition has the same passage IDs, including English fallbacks.
+function readingFragment() {
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed) {
+    const origin = selection.getRangeAt(0).startContainer;
+    const element =
+      origin.nodeType === Node.ELEMENT_NODE ? origin : origin.parentElement;
+    const passage = element?.closest("[data-passage]");
+    const rect = selection.getRangeAt(0).getBoundingClientRect();
+    if (passage && rect.bottom > 0 && rect.top < innerHeight) return passage.id;
+  }
+  const line = Math.min(180, innerHeight / 4);
+  let distance = Infinity;
+  let closest = location.hash;
+  for (const passage of document.querySelectorAll("main [data-passage]")) {
+    // A closed details can still report the old rectangles of its body.
+    // Only the summary and descendants of expanded panels are visible.
+    const container = passage.matches("summary")
+      ? passage.parentElement.parentElement
+      : passage.parentElement;
+    if (
+      container.closest('details:not([open]), [hidden], [aria-hidden="true"]')
+    )
+      continue;
+    const rect = passage.getBoundingClientRect();
+    if (!rect.height || rect.bottom <= 0 || rect.top >= innerHeight) continue;
+    if (
+      passage.matches(":target") &&
+      (Math.abs(line - rect.top) <= 1 ||
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 1)
+    )
+      return passage.id;
+    const gap = Math.max(0, rect.top - line, line - rect.bottom);
+    if (gap <= distance) {
+      distance = gap;
+      closest = passage.id;
+    }
+  }
+  return closest;
+}
+
+function readingButton(current, nav, label) {
+  const top = document.querySelector("a.back-to-top");
+  if (!top || !document.querySelector("main [data-passage]")) return;
+  const controls = document.createElement("div");
+  controls.className = "reading-tools";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "passage-language";
+  button.lang = current.lang;
+  button.dir = "ltr";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "18");
+  svg.setAttribute("height", "18");
+  svg.setAttribute("aria-hidden", "true");
+  const globe = document.createElementNS(svg.namespaceURI, "path");
+  globe.setAttribute("fill", "none");
+  globe.setAttribute("stroke", "currentColor");
+  globe.setAttribute("stroke-width", "1.65");
+  globe.setAttribute(
+    "d",
+    "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2C6 7 6 17 12 22C18 17 18 7 12 2Z",
+  );
+  svg.append(globe);
+  button.append(svg, current.dataset.language);
+  button.title = label;
+  button.setAttribute("aria-label", label + " " + current.dataset.language);
+  nav.id = "language-menu";
+  button.setAttribute("aria-controls", nav.id);
+  button.setAttribute("aria-expanded", "false");
+  top.before(controls);
+  controls.append(button, top);
+  return button;
+}
+
+export function initializeLanguagePicker(
+  label,
+  noMatches,
+  picker = document.querySelector(".language-picker"),
+) {
   if (!picker) return;
   const summary = picker.querySelector("summary");
   const nav = picker.querySelector("nav");
   const links = Array.from(nav.querySelectorAll("[data-language]"));
   const current = nav.querySelector('[aria-current="true"]');
   const search = document.createElement("input");
-  search.lang = current.lang;
-  search.dir = current.dir;
-  summary.lang = current.lang;
+  const language = picker.lang || current.lang;
+  search.lang = summary.lang = language;
+  search.dir = picker.dir || current.dir;
   search.type = "search";
   search.placeholder = label;
   search.setAttribute("aria-label", label);
   search.autocomplete = "off";
   search.spellcheck = false;
   const status = document.createElement("output");
-  status.lang = current.lang;
+  status.lang = language;
   status.setAttribute("aria-atomic", "true");
   const options = document.createElement("div");
   options.className = "language-options";
@@ -63,7 +144,7 @@ export function initializeLanguagePicker(label, noMatches) {
   let matches = links;
   function filter() {
     const query = searchKey(search.value);
-    if (query) index ??= languageIndex(links, current.lang);
+    if (query) index ??= languageIndex(links, language);
     const code = query && index.some((item) => item.code === query);
     const words = query.split(" ");
     matches = links.filter((link, i) => {
@@ -84,22 +165,96 @@ export function initializeLanguagePicker(label, noMatches) {
   }
 
   // Set real link targets for middle clicks and the Copy link address menu.
-  function syncFragment() {
-    for (const link of links) link.hash = location.hash;
+  const reading = readingButton(current, nav, label);
+  const atPassage = () => reading?.getAttribute("aria-expanded") === "true";
+  function syncFragment(fragment = location.hash) {
+    for (const link of links) link.hash = fragment;
+  }
+  function resetPassage() {
+    if (!atPassage()) return;
+    reading.setAttribute("aria-expanded", "false");
+    picker.classList.remove("at-passage");
+    document
+      .querySelector("[data-passage].reading-here")
+      ?.classList.remove("reading-here");
+    syncFragment();
+  }
+  function closeMenu() {
+    const source = atPassage() ? reading : summary;
+    picker.open = false;
+    resetPassage();
+    source.focus({ preventScroll: true });
+  }
+  if (reading) {
+    let selected;
+    reading.addEventListener("pointerdown", () => {
+      // Focusing the button can clear a text selection before click.
+      selected = window.getSelection()?.isCollapsed
+        ? undefined
+        : readingFragment();
+    });
+    reading.addEventListener("pointercancel", () => {
+      selected = undefined;
+    });
+    reading.addEventListener("click", (event) => {
+      if (picker.open && atPassage()) return closeMenu();
+      const address = (event.detail && selected) || readingFragment();
+      document.getElementById(address)?.classList.add("reading-here");
+      syncFragment(address);
+      selected = undefined;
+      reading.setAttribute("aria-expanded", "true");
+      picker.classList.add("at-passage");
+      picker.open = true;
+      search.focus({ preventScroll: true });
+    });
+    summary.addEventListener("click", resetPassage);
+    const top = document.querySelector("a.back-to-top");
+    new MutationObserver(() => {
+      if (atPassage() && top.hidden) {
+        picker.open = false;
+        resetPassage();
+      }
+    }).observe(top, { attributes: true, attributeFilter: ["hidden"] });
+    nav.addEventListener("click", (event) => {
+      if (
+        atPassage() &&
+        event.target.closest("a")?.href === location.href &&
+        event.button === 0 &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        !event.altKey
+      ) {
+        event.preventDefault();
+        closeMenu();
+      }
+    });
   }
   if (location.hash) syncFragment();
-  window.addEventListener("hashchange", syncFragment);
+  window.addEventListener("hashchange", () => {
+    picker.open = false;
+    resetPassage();
+    syncFragment();
+  });
   search.addEventListener("input", filter);
   filter();
   picker.addEventListener("toggle", () => {
     if (!picker.open) {
+      resetPassage();
       search.value = "";
       filter();
     }
   });
 
   function closeOutside(event) {
-    if (picker.open && !picker.contains(event.target)) picker.open = false;
+    if (
+      picker.open &&
+      !picker.contains(event.target) &&
+      !reading?.contains(event.target)
+    ) {
+      picker.open = false;
+      resetPassage();
+    }
   }
   document.addEventListener("click", closeOutside);
   document.addEventListener("focusin", closeOutside);
@@ -109,10 +264,20 @@ export function initializeLanguagePicker(label, noMatches) {
       event.isComposing ||
       event.ctrlKey ||
       event.altKey ||
-      event.metaKey ||
-      event.shiftKey
+      event.metaKey
     )
       return;
+    if (
+      atPassage() &&
+      event.key === "Tab" &&
+      ((event.shiftKey && event.target === search) ||
+        (!event.shiftKey && event.target === (matches.at(-1) ?? search)))
+    ) {
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+    if (event.shiftKey) return;
 
     const { key, target } = event;
     if (key === "Escape") {
@@ -122,8 +287,7 @@ export function initializeLanguagePicker(label, noMatches) {
         filter();
         search.focus();
       } else {
-        picker.open = false;
-        summary.focus();
+        closeMenu();
       }
       return;
     }

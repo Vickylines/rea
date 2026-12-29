@@ -21,7 +21,7 @@ from urllib.request import build_opener, ProxyHandler, urlopen
 import xml.etree.ElementTree as ET
 
 import polib
-from website_i18n import Document, build_translations, checked_catalog, extract_catalogs, language_markup, languages, prose_units, reading_pages, read_runtime
+from website_i18n import Document, build_translations, checked_catalog, extract_catalogs, language_markup, languages, prose_units, reading_pages, reading_targets, read_runtime
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -693,6 +693,34 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
 class WebsiteTranslationChecks(unittest.TestCase):
     """Exercise source edits, translated evidence and language editions at their consumers."""
 
+    def test_reading_targets_follow_prose_not_the_order_of_translations(self):
+        text = '<main><p>First</p><p id="named">Second</p><p>First</p></main>'
+        rendered = reading_targets(text)
+        nodes = [node for node in Document(rendered).nodes if "data-passage" in node.attrs]
+        ids = [node.attrs["id"] for node in nodes]
+        self.assertEqual(len(set(ids)), 3)
+        self.assertEqual(ids[1], "named")
+        longer = reading_targets(text.replace("<main>", "<main><p>Opening</p>"))
+        extended = [node.attrs["id"] for node in Document(longer).nodes if "data-passage" in node.attrs]
+        self.assertEqual(extended[1:], ids)
+        self.assertNotIn("First", ids[0])
+
+    def test_reading_targets_keep_code_and_hidden_material_intact(self):
+        before = '<p>Intro</p><main><nav><li>Next</li></nav><aside hidden><p>Later</p></aside>'
+        after = ('<pre><code>&lt;p&gt;Report&lt;/p&gt;</code></pre>'
+                 '<summary translate="no">Fixture</summary><ul translate="no"><li>Team</li></ul>'
+                 '<section data-i18n-skip><p>Quote</p></section></main><p>Credit</p>')
+        links = reading_targets(before + '<details><summary>Question</summary><p>Answer</p></details>' + after)
+        self.assertTrue(links.startswith(before))
+        self.assertTrue(links.endswith(after))
+        self.assertEqual(links.count(" data-passage"), 2)
+
+    def test_reading_targets_respect_an_authored_address_collision(self):
+        source = '<main><p>Test</p></main>'
+        generated = Document(reading_targets(source)).nodes[1].attrs["id"]
+        rendered = reading_targets(f'<div id="{generated}"></div>' + source)
+        self.assertEqual(Document(rendered).nodes[-1].attrs["id"], generated + "-2")
+
     def test_translation_keeps_malformed_references_for_the_verifier(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -862,6 +890,11 @@ class WebsiteTranslationChecks(unittest.TestCase):
             fallback = VERIFY.HtmlReferences()
             fallback.feed((site / "zh-CN/faq/index.html").read_text())
             self.assertTrue(fallback.translation_fallback)
+            def positions(page):
+                return [n.attrs["id"] for n in Document(page).nodes if "data-passage" in n.attrs]
+            original_ids = positions((site / "faq/index.html").read_text())
+            self.assertTrue(original_ids)
+            self.assertEqual(positions((site / "zh-CN/faq/index.html").read_text()), original_ids)
             self.assertTrue(fallback.noindex())
             self.assertEqual(fallback.lang, "en")
             self.assertNotIn("https://rea.tools/zh-CN/faq/", (site / "sitemap.xml").read_text())
@@ -877,6 +910,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             PREPARE.prepare_sitemap(site)
             result = (site / "zh-CN/faq/index.html").read_text()
             self.assertIn("现在如何安装 REA？", result)
+            self.assertEqual(positions(result), original_ids)
             self.assertNotIn("data-translation-fallback", result)
             self.assertIn('href="../assets/styles.css"', (site / "zh-CN/index.html").read_text())
             self.assertIn('hreflang="zh-CN"', (site / "faq/index.html").read_text())
@@ -938,23 +972,31 @@ class WebsiteTranslationChecks(unittest.TestCase):
     def test_all_readme_editions_preserve_code_targets_downloads_and_reciprocal_routes(self):
         site = ROOT / "website/_site"
         english_pages = reading_pages(ROOT / "website/public")
+
+        def evidence(doc):
+            return sorted(doc.source[node.start:node.end] for node in doc.nodes
+                          if node.tag in {"pre", "code", "kbd"} or node.attrs.get("translate") == "no")
+
+        def passages(doc):
+            return [(node.tag, node.attrs["id"]) for node in doc.nodes if "data-passage" in node.attrs]
+
+        protected = {path: evidence(Document(path.read_text())) for path in english_pages}
+        anchors = {path: passages(Document(reading_targets(path.read_text()))) for path in english_pages}
         for language in languages(ROOT):
             code = language["code"]
             for original in english_pages:
                 relative = original.relative_to(ROOT / "website/public")
                 path = site / relative if code == "en" else site / code / relative
                 with self.subTest(language=code, page=str(relative)):
-                    source = original.read_text()
                     translated = path.read_text()
-                    def evidence(html):
-                        doc = Document(html)
-                        return sorted(doc.source[node.start:node.end] for node in doc.nodes if node.tag in {"pre", "code", "kbd"} or node.attrs.get("translate") == "no")
-                    self.assertEqual(evidence(source), evidence(translated))
+                    document = Document(translated)
+                    self.assertEqual(protected[original], evidence(document))
+                    self.assertEqual(anchors[original], passages(document))
                     parser = VERIFY.HtmlReferences()
                     parser.feed(translated)
                     self.assertEqual(parser.lang, "en" if parser.translation_fallback else code)
                     font_stylesheets = [
-                        node.attrs["href"] for node in Document(translated).nodes
+                        node.attrs["href"] for node in document.nodes
                         if node.tag == "link" and node.attrs.get("rel") == "stylesheet"
                         and urlsplit(node.attrs.get("href", "")).netloc == "fonts.googleapis.com"
                     ]

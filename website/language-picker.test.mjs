@@ -141,3 +141,106 @@ test("the original language links still work without scripts", async (t) => {
   await page.locator('[data-language="de"]').click();
   await page.waitForURL(base + "de/faq/");
 });
+
+// Make the same passage the reading line on both the short and tall layouts.
+async function position(page, index = 8) {
+  const item = page.locator("details.faq-item").nth(index);
+  const paragraph = item.locator("p[data-passage]").first();
+  await item.evaluate((el) => (el.open = true));
+  await paragraph.evaluate((el) =>
+    el.scrollIntoView({ block: "start", behavior: "instant" }),
+  );
+  await page.locator(".passage-language").waitFor();
+  return paragraph.getAttribute("id");
+}
+
+test("the second entry point keeps a paragraph through a translated disclosure", async (t) => {
+  const { page, open, input, base } = await reader(t, "/rea/", {
+    viewport: { width: 390, height: 742 },
+    reducedMotion: "reduce",
+  });
+  await open("en");
+  const address = await position(page);
+  const button = page.locator(".passage-language");
+  const before = await page.evaluate(() => scrollY);
+  await button.click();
+  await input.waitFor();
+  assert.ok(await input.evaluate((el) => el === document.activeElement));
+  assert.equal(await button.getAttribute("aria-expanded"), "true");
+  const links = page.locator("[data-language]");
+  assert.deepEqual(
+    await links.evaluateAll((list) => [
+      ...new Set(list.map((link) => link.hash)),
+    ]),
+    ["#" + address],
+  );
+  assert.equal(await page.evaluate(() => scrollY), before);
+  assert.ok(page.url().endsWith("#top"));
+  assert.equal(await page.locator(".reading-here").getAttribute("id"), address);
+  const bounds = await page.locator(".language-picker nav").boundingBox();
+  const text = await page.locator("#" + address).boundingBox();
+  assert.ok(bounds.y > text.y + text.height);
+  await input.fill("ar");
+  await input.press("Enter");
+  await page.waitForURL(base + "ar/faq/#" + address);
+  const target = page.locator("#" + address);
+  await target.waitFor();
+  assert.equal(await target.evaluate((el) => el.closest("details").open), true);
+  const top = await target.evaluate((el) => el.getBoundingClientRect().top);
+  assert.ok(top >= 0 && top < 220, String(top));
+  await button.click();
+  assert.equal(
+    await page.locator('[data-language="zh-CN"]').evaluate((el) => el.hash),
+    "#" + address,
+  );
+  await input.press("Escape");
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  assert.ok(await button.evaluate((el) => el === document.activeElement));
+});
+
+test("selection, returning to the header and following a same-page passage", async (t) => {
+  const { page, open, input, choices, summary } = await reader(t, "/", {
+    viewport: { width: 1030, height: 640 },
+    reducedMotion: "reduce",
+  });
+  await open("zh-CN");
+  await position(page);
+  const selected = await page.evaluate(() => {
+    const body = document.querySelector("details.faq-item[open]");
+    const text = body.querySelectorAll("p[data-passage]");
+    const last = text[text.length - 1];
+    const range = document.createRange();
+    range.selectNodeContents(last);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return last.id;
+  });
+  const button = page.locator(".passage-language");
+  await button.click();
+  await input.waitFor();
+  assert.equal(await choices.first().evaluate((el) => el.hash), "#" + selected);
+  await input.press("Shift+Tab");
+  assert.ok(await button.evaluate((el) => el === document.activeElement));
+  await page.locator(".back-to-top").click();
+  await summary.click();
+  assert.equal(await choices.first().evaluate((el) => el.hash), "#top");
+  await input.press("Escape");
+  const passage = await position(page, 6);
+  await button.click();
+  await input.fill("zh-CN");
+  await input.press("Enter");
+  await page.waitForURL("**#" + passage);
+  await input.waitFor({ state: "hidden" });
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  await button.click();
+  await input.fill("zh-CN");
+  await input.press("Enter");
+  await input.waitFor({ state: "hidden" });
+  assert.ok(await button.evaluate((el) => el === document.activeElement));
+  await button.click();
+  await input.waitFor();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await input.waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".reading-here").count(), 0);
+});
