@@ -509,6 +509,12 @@ def replace_language_markup(source, root, relative, code, available):
     return re.sub(pattern, lambda match: match[1] + "\n" + alternates + "\n" + match[2], source, flags=re.DOTALL)
 
 
+def runtime_script(runtime):
+    """Quote interaction messages for an inert JSON script in the page head."""
+    payload = json.dumps(runtime, ensure_ascii=False).replace("<", "\\u003c").replace("&", "\\u0026")
+    return f'<script id="website-messages" type="application/json">{payload}</script>'
+
+
 def render_page(root, source_path, language, messages, available, figures, page_languages):
     """Create one complete translation, preserving routes, code, IDs and reference data."""
     from website import SITE_ORIGIN, PageMetadata, page_url
@@ -557,7 +563,6 @@ def render_page(root, source_path, language, messages, available, figures, page_
     source = apply_edits(source, replacements)
     source = replace_language_markup(source, root, relative, code, page_languages)
     runtime = {text: messages[("runtime", text)] for text in read_runtime(root, source_path)}
-    payload = json.dumps(runtime, ensure_ascii=False).replace("<", "\\u003c").replace("&", "\\u0026")
     # Only Korean editions request the font stylesheet; English fallbacks keep
     # their system fonts. The variable face also supplies the site's 650 weight.
     font_stylesheet = ""
@@ -567,7 +572,7 @@ def render_page(root, source_path, language, messages, available, figures, page_
             f"""<link rel="preload" as="style" fetchpriority="low" href="{href}" onload="this.onload=null;this.rel='stylesheet'" />"""
             f'<noscript><link rel="stylesheet" href="{href}" /></noscript>\n  '
         )
-    source = source.replace("</head>", f'{font_stylesheet}<script id="website-messages" type="application/json">{payload}</script>\n  </head>')
+    source = source.replace("</head>", f'{font_stylesheet}{runtime_script(runtime)}\n  </head>')
     return source
 
 
@@ -615,6 +620,12 @@ def render_fallback(root, path, language, page_languages, messages):
     source = apply_edits(source, edits)
     source = source.replace("</head>", '<meta name="robots" content="noindex, follow" />\n  </head>')
     source = replace_language_markup(source, root, relative, code, page_languages)
+    # Keep the article in English. Readers still need to find their language
+    # when a translation is in progress, including on a first visit.
+    picker = ("Find a language", "No matching languages")
+    if all(("runtime", text) in messages for text in picker):
+        script = runtime_script({text: messages[("runtime", text)] for text in picker})
+        source = source.replace("</head>", script + "\n  </head>")
     notice = messages.get(("runtime", FALLBACK_NOTICE), FALLBACK_NOTICE)
     notice_lang = code if ("runtime", FALLBACK_NOTICE) in messages else "en"
     main = next(node for node in Document(source).nodes if node.tag == "main")

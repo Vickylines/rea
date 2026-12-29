@@ -12827,6 +12827,16 @@ msgctxt "runtime"
 msgid "REA on GitHub ({count})"
 msgstr ""
 
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "Find a language"
+msgstr "Zabaan talaash karein"
+
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "No matching languages"
+msgstr "Koi zabaan nahin mili"
+
 #: website/public/assets/theme.js:52
 msgctxt "runtime"
 msgid "Switch to light mode"

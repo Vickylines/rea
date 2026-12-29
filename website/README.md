@@ -14,6 +14,13 @@ downloads and check the site. The site uses ordinary static files without a
 frontend framework or bundler. A build generates all editions in
 `website/_site/`. Language switching needs no JavaScript.
 
+With JavaScript, the language menu lets you search by name or language code.
+Try `zh` for both Chinese editions or `francais` for Français. Use the arrow
+keys to move through the list. Enter follows a single match. Escape clears
+the search, then closes the menu. Links keep the current section, even when
+you open them in a new tab. The menu stays in the selected language when
+the article itself is available only in English.
+
 Korean editions load the variable Noto Sans KR webfont through Google Fonts
 (`fonts.googleapis.com` and `fonts.gstatic.com`) so the preferred Korean font
 does not depend on fonts installed on the reader's PC. Other editions keep
@@ -85,6 +92,14 @@ CI installs both packages explicitly before rendering the card.
 To test the GitHub Pages prefix, use
 `python3 scripts/website.py serve --port 4174 --base-path /rea/` and open
 <http://127.0.0.1:4174/rea/>.
+
+### Check the language menu
+
+After preparing the site, run `node --test website/language-picker.test.mjs`
+from the repository root with Playwright Chromium installed. You can also set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a local browser. The tests read the
+generated FAQ pages directly and cover both site prefixes, keyboard navigation,
+right-to-left layout, English fallback pages and browsing without JavaScript.
 
 ## Contribute a page or correction
 

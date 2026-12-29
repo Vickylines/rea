@@ -10327,6 +10327,16 @@ msgctxt "runtime"
 msgid "REA on GitHub ({count})"
 msgstr "REA su GitHub ({count})"
 
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "Find a language"
+msgstr "Cerca una lingua"
+
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "No matching languages"
+msgstr "Nessuna lingua trovata"
+
 #: website/public/assets/dino-demo.js:77
 #, python-brace-format
 msgctxt "runtime"

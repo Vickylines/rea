@@ -1,5 +1,5 @@
 async function initializeWebsite() {
-  const { t } = await import("./i18n.js");
+  const { t, initializeLanguagePicker } = await import("./i18n.js");
 
   function initializeCopyButtons() {
     document.querySelectorAll("[data-copy]").forEach((button) => {
@@ -165,6 +165,7 @@ async function initializeWebsite() {
     }
   }
 
+  initializeLanguagePicker(t("Find a language"), t("No matching languages"));
   return initializeGitHubStars();
 }
 

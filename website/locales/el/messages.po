@@ -13136,6 +13136,16 @@ msgctxt "runtime"
 msgid "REA on GitHub ({count})"
 msgstr "REA στο GitHub ({count})"
 
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "Find a language"
+msgstr "Αναζήτηση γλώσσας"
+
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "No matching languages"
+msgstr "Δεν βρέθηκαν γλώσσες"
+
 #: website/public/assets/theme.js:52
 msgctxt "runtime"
 msgid "Switch to light mode"

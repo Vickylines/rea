@@ -12829,6 +12829,16 @@ msgctxt "runtime"
 msgid "REA on GitHub ({count})"
 msgstr ""
 
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "Find a language"
+msgstr "Caută o limbă"
+
+#: website/public/assets/main.js:168
+msgctxt "runtime"
+msgid "No matching languages"
+msgstr "Nicio limbă găsită"
+
 #: website/public/assets/theme.js:52
 msgctxt "runtime"
 msgid "Switch to light mode"
