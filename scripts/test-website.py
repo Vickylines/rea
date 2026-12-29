@@ -21,10 +21,19 @@ from urllib.request import build_opener, ProxyHandler, urlopen
 import xml.etree.ElementTree as ET
 
 import polib
-from website_i18n import Document, build_translations, checked_catalog, extract_catalogs, languages, prose_units, reading_pages, read_runtime
+from website_i18n import Document, build_translations, checked_catalog, extract_catalogs, language_markup, languages, prose_units, reading_pages, read_runtime
 
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def directory_alias(target, alias):
+    """Exercise real directory aliases without requiring Developer Mode on Windows."""
+    if sys.platform == "win32":
+        import _winapi
+        _winapi.CreateJunction(str(target), str(alias))
+    else:
+        alias.symlink_to(target, target_is_directory=True)
 
 
 def load_script(name):
@@ -538,7 +547,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
             diagnostics = "\n".join(VERIFY.check_site(site)[3])
             for _, message in cases:
                 with self.subTest(message=message):
-                    self.assertIn(f"{page.relative_to(site)}: {message}", diagnostics)
+                    self.assertIn(f"{page.relative_to(site).as_posix()}: {message}", diagnostics)
 
     def test_repository_fragments_use_rendered_headings_and_html_ids(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -586,7 +595,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
                 [Fenced ID](../docs/guide.md#example-id)
             """), encoding="utf-8")
 
-            source = page.relative_to(root)
+            source = page.relative_to(root).as_posix()
             self.assertEqual(VERIFY.check_repository_links(root), [
                 f"{source}: missing Markdown fragment: ../docs/guide.md#title-guide",
                 f"{source}: missing Markdown fragment: ../docs/guide.md#example-heading",
@@ -607,7 +616,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
             (root / "website/.venv/vendor.md").write_text("[File](missing.md)")
             self.assertEqual(VERIFY.check_repository_links(root), [])
             alias = container / "repository-alias"
-            alias.symlink_to(root.resolve(), target_is_directory=True)
+            directory_alias(root.resolve(), alias)
             self.assertEqual(VERIFY.check_repository_links(alias), [])
             page.write_text(
                 "[Guide](../docs/guide.md#removed)\n"
@@ -632,7 +641,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
             (site / "sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>')
             (site / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://rea.tools/sitemap.xml\n")
             alias = Path(directory) / "site-alias"
-            alias.symlink_to(site, target_is_directory=True)
+            directory_alias(site, alias)
             # The tiny link fixture intentionally omits the social preview.
             expected = ["Social preview PNG is missing: assets/social-card.png; run scripts/prepare-website.py"]
             self.assertEqual(VERIFY.check_site(site)[3], expected)
@@ -713,6 +722,15 @@ class WebsiteTranslationChecks(unittest.TestCase):
                     with self.subTest(published=published, link=link):
                         self.assertTrue(any(f"{published}: invalid URL '{link}'" in error for error in diagnostics))
 
+    def test_question_mark_is_part_of_the_path_in_every_edition(self):
+        # Test the literal character without asking the filesystem to store it.
+        path = Path("guides/Notes #1?%23 café/index.html")
+        picker, alternates = language_markup(ROOT, path)
+        route = "guides/Notes%20%231%3F%2523%20caf%C3%A9/"
+        self.assertEqual(WEBSITE.page_route(Path("."), path), route)
+        self.assertIn(f'href="../../zh-CN/{route}"', picker)
+        self.assertIn(f'href="https://rea.tools/zh-CN/{route}"', alternates)
+
     def test_language_switcher_preserves_encoded_paths_under_both_site_prefixes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -720,7 +738,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             locales = root / "website/locales"
             locales.mkdir()
             shutil.copyfile(ROOT / "website/locales/languages.json", locales / "languages.json")
-            route = "guides/Notes #1?%23 café"
+            route = "guides/Notes #1%3F%23 café"
             path = WEBSITE.new_page(root, route, "Fixture", "Fixture guide.")
             path.write_text(path.read_text().replace('    <meta name="robots" content="noindex" />\n', ""))
             WEBSITE.sync_pages(root)
@@ -729,7 +747,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             canonical, = [node.attrs["href"] for node in nodes if node.attrs.get("rel") == "canonical"]
             picker = next(node for node in nodes if node.attrs.get("data-language") == "zh-CN")
             alternate = next(node for node in nodes if node.attrs.get("hreflang") == "zh-CN")
-            encoded = "guides/Notes%20%231%3F%2523%20caf%C3%A9/"
+            encoded = "guides/Notes%20%231%253F%2523%20caf%C3%A9/"
             self.assertEqual(canonical, "https://rea.tools/" + encoded)
             self.assertEqual(alternate.attrs["href"], "https://rea.tools/zh-CN/" + encoded)
             for prefix in ("/", "/rea/"):
