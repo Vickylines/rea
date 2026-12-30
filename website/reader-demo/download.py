@@ -14,15 +14,16 @@ with TemporaryDirectory() as temp:
     output = Path(temp) / "leaves.html"
     run(["node", str(folder / "build.mjs"), str(output)], check=True)
     content = {"leaves.html": output.read_bytes(),
-               "field-notes.pdf": (folder / "field-notes.pdf").read_bytes()}
+               "field-notes.pdf": (folder / "field-notes.pdf").read_bytes(),
+               "practice.pdf": (folder / "practice.pdf").read_bytes()}
 
 if not args.check:
     with ZipFile(target, "w") as download:
         for name, data in content.items():
-            item = ZipInfo(name, (2026, 12, 29, 0, 0, 0))
+            item = ZipInfo(name, (2026, 12, 30, 0, 0, 0))
             download.writestr(item, data, compress_type=ZIP_DEFLATED, compresslevel=9)
 
 with ZipFile(target) as download:
     if download.namelist() != list(content) or any(download.read(k) != v for k, v in content.items()):
         raise SystemExit("Rebuild Leaves.zip with python download.py")
-print("Leaves.zip matches the local page and print sample")
+print("Leaves.zip matches the local page and both print samples")

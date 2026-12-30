@@ -1,60 +1,92 @@
 # A field guide to leaves
 
-[Download the guide](Leaves.zip?raw=true) or [open a sample field sheet](field-notes.pdf).
+[Download the guide](Leaves.zip?raw=true) and open `leaves.html`.
+The file includes three illustrated leaves, 24 languages and a nine-question
+exercise. It works offline. [Print a field sheet](field-notes.pdf) or
+[try the worksheet and answer key](practice.pdf).
 
-Open `leaves.html` and choose a language from the menu in the header. Select
-the middle dot on the leaf to inspect its margin. Choose **Compare**, set a
-second language and switch to the veins. Both descriptions follow the same
-point on the drawing.
+## Follow a vein
 
-![Chinese and English descriptions of the leaf margin next to a magnified edge](parallel.png)
+Select **B**, then **03**. Trace a vein from the stalk to a fork. Choose
+**Compare**, open the second language menu and type `ar` for Arabic.
+Press Enter. Exchange the two languages with the arrows. The magnifier
+stays on the same fork, even when the text changes direction.
 
-## Try it
+![The fan-shaped leaf and its forked veins, with Chinese and English descriptions](parallel.png)
 
-- Open the second language menu and type an edition name or code. Press
-  Enter to select a single match. Both menus support keyboard navigation.
-- The arrows beside the second language exchange the two editions. Picking
-  the second language in the main menu has the same effect.
-- Reload the page or open a language link in another tab. The query keeps
-  the language pair and the fragment keeps the part of the leaf.
-- **Print guide** lays out all three observations and space for notes. Use
-  A4 portrait with browser headers and footers off for the sample layout.
+Tap a point to move the lens. A mouse or pen can drag it. With the drawing
+focused, use the arrow keys to move, Shift for a fine step, + or − to zoom
+and Home to return to the numbered point. The centre button does the same.
 
-The drawing, magnifier and labels are inline SVG and HTML. Each description
-sets its language and reading direction. The file includes all 24 editions,
-uses the website's language picker and works offline. This example lives
-outside the published site.
+## Match a detail
+
+Open **Practice**. Set 752 starts at a wavy margin. Select a leaf and look
+for the marked area on its colour plate. With the question or an option
+focused, A, B and C select a leaf. Enter advances from the feedback.
+
+![The first answer in set 752 shows where the rounded waves appear on leaf B](practice.png)
+
+Open a small leaf in **Results** to revisit the exact passage. Choose
+**Resume practice** and **Retry mistakes** to see just those details again,
+with their original numbers. The address keeps the language pair, lens
+and current round. To give someone a fresh copy, send the file and a set
+number from 1 to 1512. Each set uses the same nine details in a different order.
+
+**Print guide** puts the current leaf, three descriptions and a notes area
+on one sheet. **Print practice** puts the original nine questions on page
+one and the illustrated key on page two, including during a retry. Use A4
+portrait and turn off browser headers and footers.
+
+## How the pieces fit
+
+This standalone example uses the website's language picker and search
+labels. It lives outside the published pages.
+
+- [The plates](plate.mjs) pair a colour drawing with a line drawing in the
+  same coordinate system. Each observation stores its centre and zoom.
+  The lens, detail, answer marker and print copy share these coordinates.
+- [The exercise](practice.mjs) uses one bit per detail. Neighbouring
+  questions change both the leaf and the feature. Counting valid
+  continuations from each used set and last detail lets the reader select
+  an order by number without storing a table of full sequences.
+- [The reader](reader.js) keeps the topic in the fragment. Each language
+  link carries the remaining state in its query. A drag updates the
+  drawing continuously and saves the position when it ends.
 
 ## Build and test
 
 Prepare the website from the [repository root](../README.md#local-preview).
-The build reads the search labels from the generated FAQ pages, including
-the labels on English fallbacks. Run these commands in this directory.
+The build reads the picker translations from the generated FAQ pages.
+Run these commands in this directory with Node.js, Python and the repository's
+Playwright browsers. Chromium also accepts
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
 
 ```sh
+node --test practice.test.mjs
 node build.mjs leaves.html
 python download.py --check
 node browser.mjs chromium leaves.html results
-node browser.mjs firefox leaves.html results
-node browser.mjs webkit leaves.html results
+node exercise.mjs chromium leaves.html results
 ```
 
-Use a local Playwright installation with the selected browsers. Chromium
-also accepts `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. The optional results
-directory receives a report for each browser. Chromium prints the tallest
-comparison it measured for each first language.
+Repeat the last two commands with `firefox` and `webkit`. Omit `results`
+to skip writing reports and print samples. To refresh the download, run
+`node samples.mjs leaves.html` and then `python download.py`.
 
-Each browser checks 552 ordered language pairs across three topics. For
-each of the 1,656 states, it checks the primary and secondary text, reading
-direction and diagram selection. It follows the addresses in both menus,
-24 choices for the main text and 23 for the comparison (77,832 link checks).
-A round trip in every first language exercises navigation, reload and swapping.
+The unit tests enumerate the 1,512 orders independently and grade all
+19,683 answer strings for a set. Each browser checks 552 language pairs
+at nine points, including both menus in each of the 4,968 views. It also
+completes 24 rounds with three mistakes each, revisits a passage and
+corrects the missed questions. Chromium saves 72 field sheets and 24
+two-page exercises for inspection.
 
 ## 中文
 
-[下载叶片观察手册](Leaves.zip?raw=true) 后解压，打开 `leaves.html`。
-点图上的 02 观察叶缘，选择「对照阅读」。点击旁边的语言名称，
-输入 ar 并按回车，第二段会显示阿拉伯语。点 03 观察叶脉，两段文字
-会一起切换。点箭头交换语言。
-「打印手册」会把三个观察点整理到同一页，页底留有记录区。
-压缩包内附一份中英对照的 [A4 样张](field-notes.pdf)。
+[下载叶片观察手册](Leaves.zip?raw=true)，解压后打开 `leaves.html`。
+选 B，点 03，沿着叶柄找一处叶脉分叉。打开「对照阅读」，在第二个语言菜单
+输入 `ar` 并按回车。交换中阿两种语言，放大镜仍对着同一处分叉。
+
+「观察练习」的第 752 组从叶缘开始。选 A，再看 B 图上的定位圈，比较细齿和
+波浪形的区别。做完九题后，点结果表里的小图回到手册。选择「继续练习」
+再点「重练错题」即可复习。课堂上可以单独分发[练习的第一页](practice.pdf)，
+第二页留作讲解。

@@ -152,14 +152,6 @@ figure {
 .indicator {
   color: #445c46;
 }
-.trace {
-  display: none;
-}
-[data-topic="tip"] .trace.target-tip,
-[data-topic="edge"] .trace.target-edge,
-[data-topic="veins"] .trace.target-veins {
-  display: block;
-}
 [data-topic="tip"] .target-tip,
 [data-topic="edge"] .target-edge,
 [data-topic="veins"] .target-veins {
@@ -496,8 +488,8 @@ footer details[open] summary {
     font-size: 0.82rem;
   }
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+@media screen {
+  :root[data-palette="dark"] {
     color-scheme: dark;
     --page: #1d322a;
     --paper: #13231e;
@@ -510,16 +502,16 @@ footer details[open] summary {
     --active: #ffbe91;
     --active-paper: #362c22;
   }
-  #text {
+  [data-palette="dark"] #text {
     color: #d4e3d6;
   }
-  .language-picker summary {
+  [data-palette="dark"] .language-picker summary {
     border-color: #587b68;
   }
-  .pin[aria-current="step"] {
+  [data-palette="dark"] .pin[aria-current="step"] {
     color: #402508;
   }
-  .indicator {
+  [data-palette="dark"] .indicator {
     color: #7dac8d;
   }
 }
